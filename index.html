@@ -2,578 +2,411 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thu Dang - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=10">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thu Dang · Analytics Engineer &amp; Data/AI Builder</title>
+<meta name="description" content="Thu Dang: analytics engineer (3 years at Lucid Software), MSIS student at UT Austin. Data pipelines, dbt, and applied AI projects, with code on GitHub.">
+<meta property="og:title" content="Thu Dang · Analytics Engineer &amp; Data/AI Builder">
+<meta property="og:description" content="Data pipelines teams trust, plus applied AI projects. Case studies and code on GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="hero-photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 
 <body>
-    <div class="scroll-indicator"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-indicator"></div>
+<div class="shutter" aria-hidden="true"></div>
 
-    <!-- Page Indicator Dots -->
-    <div class="page-indicator">
-        <div class="page-dot active" data-section="home" title="Home"></div>
-        <div class="page-dot" data-section="about" title="About"></div>
-        <div class="page-dot" data-section="journey" title="My Journey"></div>
-        <div class="page-dot" data-section="projects" title="Projects"></div>
-    </div>
+<nav id="navbar">
+<a href="#home" class="nav-brand" aria-label="Thu Dang, home">THU DANG</a>
+<ul class="nav-links">
+<li><a href="#work">Experience &amp; Projects</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="https://drive.google.com/file/d/1ObRPXa7_uUD6t4WXCfAMP7IW402OUebs/view?usp=sharing" target="_blank" rel="noopener" class="nav-btn nav-btn-outline">Resume</a></li>
+<li><a href="https://github.com/tdang244" target="_blank" rel="noopener" class="nav-btn nav-btn-solid">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+GitHub</a></li>
+</ul>
+<button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+</nav>
 
-    <nav id="navbar">
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#journey">Journey</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="https://drive.google.com/file/d/1ObRPXa7_uUD6t4WXCfAMP7IW402OUebs/view?usp=sharing"
-                    target="_blank" class="nav-resume-btn">Resume</a>
-            </li>
-            <li><a href="https://www.linkedin.com/in/thudang24/" target="_blank"
-                    class="nav-contact-btn">LinkedIn</a></li>
-        </ul>
-        <button class="nav-toggle" aria-label="Open navigation">&#9776;</button>
-    </nav>
+<main>
 
-    <section id="home" class="hero full-section active">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="typewriter">
-                    <span class="typewriter-text" id="typewriter-text"></span>
-                    <span class="typewriter-cursor" id="typewriter-cursor"></span>
-                </h1>
-                <p class="subtitle">MSIS Student &amp; Data Graduate Assistant @ UT Austin · Ex-Analytics Engineer @ Lucid Software</p>
-                <p class="description">Building data pipelines that teams actually trust.</p>
-                <div class="cta-buttons">
-                    <a href="#about" class="btn btn-secondary">About me ↓</a>
-                </div>
-            </div>
-            <div class="hero-photo-wrap">
-                <img src="hero-photo.jpg" alt="Thu Dang" class="hero-photo" />
-            </div>
-        </div>
-    </section>
+<!-- ============ FRAME 01 · HOME ============ -->
+<section id="home" class="band band-green hero">
+<div class="wrap hero-grid">
+<div class="hero-text">
+<p class="frame-label">HOME · ROLL 2026</p>
+<h1 class="typewriter"><span id="typewriter-text">Hi, I'm Thu (or "two"✌️)</span><span class="typewriter-cursor" id="typewriter-cursor"></span></h1>
+<p class="hero-role">Analytics engineer, applied-AI builder.</p>
+<p class="hero-sub">3 years building dbt pipelines teams trust at Lucid Software. Now an MSIS student and data graduate assistant at UT Austin, training and evaluating LLMs. In my next professional journey, I want to venture into data science and GTM engineering.</p>
+<div class="cta-row">
+<a href="#work" class="btn btn-yellow"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l14 8-6 1.5L16 20l-3 1-3-7.5L5 17z"/></svg>See my work</a>
+<a href="https://github.com/tdang244" target="_blank" rel="noopener" class="btn btn-ghost">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+GitHub</a>
+<a href="https://drive.google.com/file/d/1ObRPXa7_uUD6t4WXCfAMP7IW402OUebs/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Resume</a>
+</div>
+</div>
+<figure class="film-frame hero-photo-wrap">
+<img src="hero-photo.jpg" alt="Thu Dang" class="hero-photo" width="480" height="600">
+<figcaption><span>▶ 12A</span><span class="stamp">'26 07 16</span></figcaption>
+</figure>
+</div>
+</section>
 
-    <section id="about" class="full-section">
-        <h2 class="section-title">Who I Am</h2>
+<!-- ============ FRAME 02 · WORK & PROJECTS ============ -->
+<section id="work" class="band band-paper">
+<div class="wrap">
+<p class="frame-label">EXPERIENCE &amp; PROJECTS</p>
+<h2 class="section-title">What I've built</h2>
+<p class="section-lede">Analytics engineering at Lucid Software, and applied-AI projects from my MSIS at UT Austin.</p>
 
-        <div class="about-section-container">
+<div class="duo-grid">
+<div class="duo-col" id="experience">
+<h3 class="col-head"><span class="col-tag">Professional</span> Lucid Software · Analytics Engineer I → II</h3>
+<p class="col-note">2023–2026. Details are limited by confidentiality; happy to walk through my approach in an interview.</p>
+<div class="exp-grid">
+<article class="exp-card">
+<h3>Data modeling</h3>
+<p class="owned">Owned: dbt dimensional models behind the company's core business metrics.</p>
+<p class="impact">Impact: created source-of-truth metrics that are universally used and trusted by data, strategy, product, marketing, and sales teams at Lucid.</p>
+<div class="chips"><span class="chip">dbt</span><span class="chip">SQL</span><span class="chip">Dimensional modeling</span></div>
+</article>
+<article class="exp-card">
+<h3>Data reliability</h3>
+<p class="owned">Owned: automated validation checks and pipeline monitoring.</p>
+<p class="impact">Impact: data issues surfaced early, and the team gained visibility into backlog bottlenecks.</p>
+<div class="chips"><span class="chip">Testing</span><span class="chip">Monitoring</span></div>
+</article>
+<article class="exp-card">
+<h3>Systems integration</h3>
+<p class="owned">Owned: overhaul of a CRM-to-marketing-automation sync.</p>
+<p class="impact"><strong>80% fewer sync errors.</strong></p>
+<div class="chips"><span class="chip">Pipelines</span><span class="chip">Debugging</span></div>
+</article>
+<article class="exp-card">
+<h3>Metric logic &amp; rebuilds</h3>
+<p class="owned">Owned: fixing renewal-date logic and rebuilding the Customer Analytics dbt layer.</p>
+<p class="impact">Impact: renewal dates computed correctly, and a rebuilt foundation for customer analytics.</p>
+<div class="chips"><span class="chip">dbt</span><span class="chip">Business logic</span></div>
+</article>
+<article class="exp-card">
+<h3>Enablement &amp; AI adoption</h3>
+<p class="owned">Owned: onboarding and enablement for customer-experience teams, and advocating team-wide Claude Code adoption.</p>
+<p class="impact"><strong>50+ CX members enabled.</strong></p>
+<div class="chips"><span class="chip">Enablement</span><span class="chip">Claude Code</span></div>
+</article>
+</div>
 
-            <!-- Top bento row: identity + map -->
-            <div class="about-bento-top text-paragraph-flying">
-                <div class="about-identity-row">
-                    <div class="about-identity-info">
-                        <div class="about-badge-row">
-                            <span class="about-role-badge about-role-badge-edu">MSIS Student · UT Austin</span>
-                            <span class="about-role-badge">Ex-Analytics Engineer II · Lucid Software</span>
-                        </div>
-                        <div class="about-chips">
-                            <span class="about-chip">🇻🇳 Vietnam</span>
-                            <span class="about-chip">🇮🇳 India</span>
-                            <span class="about-chip">🇸🇬 Singapore</span>
-                            <span class="about-chip">🇺🇸 United States</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-map-wrap">
-                    <p class="map-hint">Click on the pins to explore my journey ↑</p>
-                    <div id="journey-map" class="about-map"></div>
-                </div>
-            </div>
+<h3 class="subhead">Now <span>UT Austin</span></h3>
+<div class="now-card">
+<p><strong>Data Graduate Assistant</strong>, Texas Child Mental Health Programs (Dell Medical School): automating manual reporting in Python for <strong>80% faster weekly reports</strong>. Also pursuing an MSIS with a focus on data systems, machine learning and applied AI.</p>
+</div>
 
-            <!-- Bottom bento row: stat cards -->
-            <div class="about-stats-grid skills-flying-grid">
-                <div class="about-stat-card skill-card-flying">
-                    <span class="about-stat-icon">💻</span>
-                    <div class="about-stat-body">
-                        <div class="about-stat-value">Tech Stack</div>
-                        <div class="about-stat-meta">
-                            <span class="chip">SQL</span>
-                            <span class="chip">dbt</span>
-                            <span class="chip">Python</span>
-                            <span class="chip">R</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-stat-card skill-card-flying">
-                    <span class="about-stat-icon">🌏</span>
-                    <div class="about-stat-body">
-                        <div class="about-stat-value">Focus Areas</div>
-                        <div class="about-stat-meta">
-                            <span class="chip">Analytics Engineering</span>
-                            <span class="chip">AI Application</span>
-                            <span class="chip">Machine Learning</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-stat-card skill-card-flying">
-                    <span class="about-stat-icon">🧗</span>
-                    <div class="about-stat-body">
-                        <div class="about-stat-value">Outside of Work</div>
-                        <div class="about-stat-meta">
-                            <span class="chip">Climbing</span>
-                            <span class="chip">Running</span>
-                            <span class="chip">Photography</span>
-                            <span class="chip">Good Lattes</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+</div>
+<div class="duo-col" id="projects">
+<h3 class="col-head"><span class="col-tag col-tag-alt">Master's projects</span> MSIS · UT Austin · Fall 2026</h3>
+<p class="col-note">LLM post-training and human-AI design.</p>
+<div class="featured-grid">
 
-        </div>
-    </section>
+<article class="project-card featured">
+<p class="card-meta"><span class="stamp">'26 12</span> LLM post-training · UT Austin</p>
+<h3>Standard Cards for Casework</h3>
+<p class="card-outcome">Post-trained Qwen3-8B to write supervision cards for homeless-services caseworkers. Format mistakes fell from <strong>2.6 to 0.8 per card</strong>; crisis detection didn't improve.</p>
+<div class="chips"><span class="chip">LoRA</span><span class="chip">DPO</span><span class="chip">Qwen3 8B/32B</span><span class="chip">Python</span><span class="chip">GPU clusters (TACC)</span></div>
+<div class="project-links">
+<button type="button" class="project-open">Read case study →</button>
+<a href="https://github.com/tdang244/standard-cards-for-casework" target="_blank" rel="noopener" class="gh-link">GitHub ↗</a>
+<a href="reports/standard-cards-for-casework.pdf" target="_blank" rel="noopener">Report (PDF) ↗</a>
+</div>
+<div class="project-detail" hidden>
+<h3 class="pd-title">Standard Cards for Casework</h3>
+<div class="pd-tags"><span class="chip">LoRA</span><span class="chip">DPO</span><span class="chip">Qwen3-8B / 32B</span><span class="chip">Evaluation design</span></div>
+<div class="pd-section">
+<h4>The problem</h4>
+<p>Caseworkers and supervisors agree on a skill to practice, then a week of case notes goes by and the goal gets lost. We designed a short card, written from one client's recent notes, that quotes evidence of the practice standard, lists what the notes leave open, and asks one question for the next supervision meeting. It gives no score.</p>
+</div>
+<div class="pd-section">
+<h4>What I built</h4>
+<ul>
+<li>A labeling pipeline that turns 3,433 synthetic case notes (117 clients) into labels, training cards and an answer key, with scripted checks such as verbatim quotes.</li>
+<li>Client-level train, dev and test splits, with a per-client cap so long histories don't dominate.</li>
+<li>Five methods on Qwen3-8B (four on 32B): a prompted baseline, LoRA v1 and v2, DPO with a custom reward scorer, and extract-then-render, where the model lists findings and code writes the card.</li>
+<li>Training on TACC GPUs, and an evaluation using a rule checker, label matching and bootstrap confidence intervals, with no LLM judge.</li>
+</ul>
+</div>
+<div class="pd-section">
+<h4>What we found</h4>
+<ul>
+<li><strong>Post-training fixed format.</strong> Rule mistakes per card fell from 2.6 to 0.8, and DPO wrote a fully compliant card for 55% of test cases vs 8% for the baseline.</li>
+<li><strong>It didn't fix judgment.</strong> Crisis recall stayed low for every method (4 to 6 of 23), even with a 4x larger model.</li>
+<li><strong>DPO taught the model to say less.</strong> The reward penalized wrong lines more than it rewarded right ones.</li>
+<li><strong>Extract-then-render</strong> nearly eliminated format errors, mostly because code writes the format.</li>
+</ul>
+</div>
+<div class="pd-section">
+<h4>What I took from it</h4>
+<p>Evaluation design matters as much as training. Scripted checks let us separate learning the format from learning judgment.</p>
+</div>
+<div class="pd-section">
+<h4>My role</h4>
+<p>Co-authored with Whitney Nelson, who framed the problem and card design. I built the technical pipeline: labeling, data splits, all training and evaluation scripts, and interpreted the results.</p>
+</div>
+<div class="pd-links">
+<a href="https://github.com/tdang244/standard-cards-for-casework" target="_blank" rel="noopener">Code, prompts and codebook on GitHub ↗</a>
+<a href="reports/standard-cards-for-casework.pdf" target="_blank" rel="noopener">Full report (PDF) ↗</a>
+</div>
+</div>
+</article>
 
-    <section id="journey" class="full-section">
-        <h2 class="section-title">My Journey</h2>
+<article class="project-card featured">
+<p class="card-meta"><span class="stamp">'26 12</span> Human-AI interaction · UT Austin</p>
+<h3>Trove: AI-assisted ADHD journal</h3>
+<p class="card-outcome">A journaling app that maps adults' entries to the 18 DSM-5-TR ADHD symptoms, linking every pattern to the user's own words for clinician review. The AI never diagnoses.</p>
+<div class="chips"><span class="chip">Human-AI design</span><span class="chip">User research</span><span class="chip">Claude Code</span><span class="chip">Figma</span></div>
+<div class="project-links">
+<button type="button" class="project-open">Read case study →</button>
+</div>
+<div class="project-detail" hidden>
+<h3 class="pd-title">Trove: AI-assisted ADHD journal</h3>
+<div class="pd-tags"><span class="chip">Human-AI interaction</span><span class="chip">User research</span><span class="chip">Synthetic data</span><span class="chip">Prototyping</span></div>
+<div class="pd-section">
+<h4>The problem</h4>
+<p>Many adults with ADHD have mostly internal symptoms, like inner restlessness and racing thoughts. They're hard to recall, so people reach appointments without evidence, and clinicians may attribute symptoms to anxiety or depression. Our question: how can people capture experiences as they happen, in a record clinicians can review against DSM-5-TR, without the tool diagnosing?</p>
+</div>
+<div class="pd-section">
+<h4>How we got there</h4>
+<ul>
+<li><strong>User research.</strong> A survey of 14 adults who have or suspect ADHD (92% said recorded patterns would improve appointments), interviews, and a pilot usability test that drove UI changes.</li>
+<li><strong>Reddit analysis.</strong> I grouped a sample of 12,058 first-person r/adhdwomen posts into themes with Claude Code and compared them with a DSM-5-TR codebook. Four themes were new.</li>
+<li><strong>Synthetic data.</strong> Paraphrased situations from the posts became journals for 4 fictional personas over 60 days (216 entries).</li>
+<li><strong>Prototype.</strong> Built in Claude Code, then Figma Make: a journal app for users and a one-page evidence dashboard for clinicians.</li>
+</ul>
+</div>
+<div class="pd-section">
+<h4>Human-AI design principles</h4>
+<ul>
+<li>The AI suggests and the user decides: every pattern can be accepted, edited or denied.</li>
+<li>Every pattern shows the quotes and entries behind it.</li>
+<li>Output is never diagnostic: labeled "Evidence summary, not a diagnosis".</li>
+<li>The AI layer is optional: 4 of 14 respondents wouldn't be comfortable with AI summaries.</li>
+</ul>
+</div>
+<div class="pd-section">
+<h4>Limits</h4>
+<p>Small, self-selected sample; no clinician review; synthetic journals; AI mapping accuracy not yet measured.</p>
+</div>
+<div class="pd-section">
+<h4>My role</h4>
+<p>Team of three, with Irene Sibi and Vasu Vasudha. I led the problem definition, clinical research, and bias and self-diagnosis risk analysis. I also analyzed 12,058 real r/adhdwomen posts to investigate the problem with real data. The themes I found added four items to the DSM-5-TR codebook behind the app, and their situations became our synthetic journal entries.</p>
+</div>
+</div>
+</article>
 
-        <div class="journey-container">
-            <div class="timeline-filters">
-                <button class="filter-button active" data-filter="all">All</button>
-                <button class="filter-button" data-filter="professional">Professional Experiences</button>
-                <button class="filter-button" data-filter="education">Education</button>
-            </div>
+</div>
 
-            <div class="timeline">
+</div>
+</div>
 
-                <!-- 2026 -->
-                <div class="timeline-year-group" data-group-year="2026">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2026</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2026" data-category="professional">
-                            <h3>Data Graduate Assistant</h3>
-                            <p class="role">Dell Medical School, The University of Texas at Austin · Texas Child Mental Health Programs</p>
-                            <p>Automating manual reporting in Python for Texas Child Mental Health Programs.</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">80% Faster Weekly Reports</span>
-                                <span class="achievement-tag">Python</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-year="2026" data-category="education">
-                            <h3>Master of Science in Information Studies (MSIS)</h3>
-                            <p class="role">The University of Texas at Austin, Current</p>
-                            <p>Deepening my work in data systems, machine learning, and applied AI.</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">Current Graduate Student</span>
-                                <span class="achievement-tag">Data Systems & AI</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<h3 class="subhead">More projects <span>earlier modeling work</span></h3>
+<div class="projects-grid">
 
-                <!-- 2024 -->
-                <div class="timeline-year-group" data-group-year="2024">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2024</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2024" data-category="professional">
-                            <h3>Analytics Engineer II</h3>
-                            <p class="role">Lucid Software</p>
-                            <p>Fixed renewal-date logic, led the Marketo sync overhaul and the Customer Analytics dbt rebuild, and spearheaded team-wide Claude Code adoption.</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">Renewal Date Modeling</span>
-                                <span class="achievement-tag">Professional Services Pipeline Modeling</span>
-                                <span class="achievement-tag">80% Fewer Sync Errors</span>
-                                <span class="achievement-tag">50+ CX Members Enabled</span>
-                                <span class="achievement-tag">Claude Code Adoption Advocate</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<article class="project-card">
+<p class="card-meta"><span class="stamp">'22</span> Spatial statistics</p>
+<h3>Bay Area Tech Migration &amp; Housing</h3>
+<p>Longitudinal GEE + spatial autoregressive models linking tech migration and demographics to census-tract house values. Found a sharp post-2014 price divergence between high- and low-growth zones.</p>
+<div class="chips"><span class="chip">R</span><span class="chip">GEE</span><span class="chip">SAR</span></div>
+<div class="project-links">
+<button type="button" class="project-open">Read case study →</button>
+<a href="https://github.com/tdang244/Silicon-Valley-Evolution-and-Its-Impact-on-House-Values" target="_blank" rel="noopener" class="gh-link">GitHub ↗</a>
+</div>
+<div class="project-detail" hidden>
+<h3 class="pd-title">Bay Area Tech Migration &amp; Housing Analysis</h3>
+<div class="pd-tags"><span class="chip">R</span><span class="chip">GEE</span><span class="chip">Spatial Autoregression</span><span class="chip">Housing Economics</span></div>
+<div class="pd-section"><h4>The question</h4><p>How do tech migration and demographics shape house values across Bay Area census tracts? By 2019 the median Bay Area single-family home hit $1.06M, about 230% above the U.S. median.</p></div>
+<div class="pd-section"><h4>The data</h4><p>Census-tract house values and demographics across the Bay Area over time. Census values are top-capped ($1M before 2014, $2M after), which compresses the high end.</p></div>
+<div class="pd-section"><h4>Approach</h4><p>Two complementary models. A Generalized Estimating Equation (GEE) model captured the longitudinal trend across tracts over time, while a Spatial Autoregressive (SAR) model captured how neighboring tracts influence one another's prices.</p></div>
+<div class="pd-section"><h4>What I found</h4>
+<ul>
+<li>House values diverged sharply by growth segment after 2014: high-growth tracts far outpaced medium- and low-growth ones, tracking the 2018 recovery and tech expansion.</li>
+<li>Higher median income and a higher proportion of white residents correlated with higher prices, the latter likely echoing the historical legacy of redlining.</li>
+<li>Larger median household size and a higher share of California-born residents correlated with lower prices, the latter suggesting less inbound foreign investment.</li>
+<li>Silicon Valley and its neighboring tracts clustered at similar high values; distant, non-tech-affiliated areas sat well below.</li>
+</ul></div>
+<div class="pd-section"><h4>Limitations &amp; next steps</h4><p>Beyond the census price caps, natural next steps are adding commute/ride-share distance and geographic features, uniting the longitudinal and spatial models into one, controlling for interest rates, and re-testing the framework in Austin and Salt Lake City.</p></div>
+<div class="pd-links"><a href="https://github.com/tdang244/Silicon-Valley-Evolution-and-Its-Impact-on-House-Values" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+</div>
+</article>
 
-                <!-- 2023 -->
-                <div class="timeline-year-group" data-group-year="2023">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2023</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2023" data-category="professional">
-                            <h3>Analytics Engineer I</h3>
-                            <p class="role">Lucid Software</p>
-                            <p>Built dbt dimensional models and pipeline monitoring so the business could trust its core metrics.</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">Automated Validation Checks</span>
-                                <span class="achievement-tag">dbt Dimensional Modeling</span>
-                                <span class="achievement-tag">Backlog Bottleneck Visibility</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-year="2023" data-category="education">
-                            <h3>Bachelor of Arts: Applied Mathematics & Statistics, Computer Science</h3>
-                            <p class="role">Macalester College, Saint Paul, MN</p>
-                            <p>• Graduated Summa Cum Laude with 3.91 GPA, earning membership in the Phi Beta Kappa Society<br>• Major in Applied Mathematics & Statistics with Computer Science minor</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">Summa Cum Laude</span>
-                                <span class="achievement-tag">3.91 GPA</span>
-                                <span class="achievement-tag">Phi Beta Kappa</span>
-                                <span class="achievement-tag">Applied Math + CS Minor</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-year="2023" data-category="professional">
-                            <h3>Analytics Engineering Intern</h3>
-                            <p class="role">Sezzle, Minneapolis</p>
-                            <p>Owned a 3M+ user address pipeline feeding credit-bureau reporting, catching errors before they shipped.</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">100% Error Detection Rate</span>
-                                <span class="achievement-tag">3M+ User Address Pipeline</span>
-                                <span class="achievement-tag">Credit Bureau Accuracy Fix</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<article class="project-card">
+<p class="card-meta"><span class="stamp">'26</span> Statistical ML</p>
+<h3>Melbourne Housing Price Prediction</h3>
+<p>OLS → LASSO → GAM to model non-linear housing prices, plus K-Means to find natural house groupings. Key drivers: rooms, building area, type, bathrooms, year built, CBD distance.</p>
+<div class="chips"><span class="chip">R</span><span class="chip">LASSO</span><span class="chip">GAM</span></div>
+<div class="project-links">
+<button type="button" class="project-open">Read case study →</button>
+<a href="https://github.com/tdang244/Melbourne-Housing-Analysis" target="_blank" rel="noopener" class="gh-link">GitHub ↗</a>
+</div>
+<div class="project-detail" hidden>
+<h3 class="pd-title">Melbourne Housing Price Prediction</h3>
+<div class="pd-tags"><span class="chip">R</span><span class="chip">OLS</span><span class="chip">LASSO</span><span class="chip">GAM</span><span class="chip">K-Means</span></div>
+<div class="pd-section"><h4>Why</h4><p>Sparked by Simpson's Paradox, where a trend reverses once you account for a lurking variable. I wanted to see how non-linear the Melbourne market is, and whether natural house groups exist beyond the labeled types.</p></div>
+<div class="pd-section"><h4>The data</h4><p>The Melbourne housing market dataset (Anthony Pino, Kaggle), cleaned before modeling. Two questions: (1) can we predict a house's price, and (2) how many distinct groups of houses are there?</p></div>
+<div class="pd-section"><h4>Predicting price</h4>
+<ul>
+<li>Started with ordinary least squares (OLS). Residual plots showed clear non-linear patterns; a straight-line model wasn't enough.</li>
+<li>Used LASSO to regularize and select the strongest predictors, tuning the penalty to its optimum and keeping the top six: number of rooms, building area, house type, bathrooms, year built, and distance from the CBD.</li>
+<li>Fit a Generalized Additive Model (GAM) on those six. Its residuals were far cleaner; the GAM captured the non-linearity OLS missed.</li>
+</ul></div>
+<div class="pd-section"><h4>Grouping houses</h4>
+<ul>
+<li>Ran K-Means on four numeric predictors: rooms, year built, distance to the CBD, and building area.</li>
+<li>The Elbow Method suggested 3 or 5 clusters; I chose 3, since the 5-cluster split was fragmented and harder to interpret.</li>
+<li>Group 1: small houses at a range of distances from the CBD. Group 2: medium houses, generally closer in. Group 3: large houses, closest to the CBD.</li>
+<li>Surprise finding: the clusters didn't line up with the dataset's labeled house types; the types overlap across clusters, so they carry less distinctive signal than expected.</li>
+</ul></div>
+<div class="pd-links"><a href="https://github.com/tdang244/Melbourne-Housing-Analysis" target="_blank" rel="noopener">Full R code on GitHub ↗</a></div>
+</div>
+</article>
 
-                <!-- 2022 -->
-                <div class="timeline-year-group" data-group-year="2022">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2022</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2022" data-category="professional">
-                            <h3>Data Science Intern</h3>
-                            <p class="role">Up&Up, NYC (Series B Startup)</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">10× Faster Reporting</span>
-                                <span class="achievement-tag">Predictive Rent Models</span>
-                                <span class="achievement-tag">ML Feature Engineering</span>
-                                <span class="achievement-tag">Real Estate Analytics</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<article class="project-card">
+<p class="card-meta"><span class="stamp">'20</span> Marketing analytics</p>
+<h3>Customer Segmentation with K-Means</h3>
+<p>K-Means segmentation on the Mall Customer dataset, turning clusters into concrete marketing strategy: five income/spending segments, each with a distinct targeting play.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span></div>
+<div class="project-links">
+<button type="button" class="project-open">Read case study →</button>
+</div>
+<div class="project-detail" hidden>
+<h3 class="pd-title">Customer Segmentation with K-Means</h3>
+<div class="pd-tags"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">K-Means</span><span class="chip">Marketing Analytics</span></div>
+<div class="pd-section"><h4>Why</h4><p>At my MoMo internship I kept asking which customers to spend on. This project applies K-Means segmentation and turns the clusters into a marketing strategy.</p></div>
+<div class="pd-section"><h4>The data</h4><p>The Mall Customer Segmentation dataset (Kaggle): 200 customers with age, gender, annual income (k$), and a 1-100 spending score.</p></div>
+<div class="pd-section"><h4>Approach</h4><p>K-Means on annual income vs. spending score. I used the Elbow Method (testing 1-10 clusters, minimizing the within-cluster sum of squares) and landed on 5, implemented in scikit-learn with <code>k-means++</code> initialization and a fixed random seed for reproducibility.</p></div>
+<div class="pd-section"><h4>The five segments, and what I'd do with each</h4>
+<ul>
+<li>Average earners, average spenders: mixed ROI; a middle-priority, general-purpose audience.</li>
+<li>High income, low spending: the biggest untapped opportunity; worth a broad range of advertising to find what converts them.</li>
+<li>Low income, low spending: limited value; keep spend minimal.</li>
+<li>Low income, high spending: target cautiously; high spend on low income raises debt and social-responsibility concerns.</li>
+<li>High income, high spending: the VIPs; convert them into loyal, repeat customers, the best bet for long-term growth.</li>
+</ul></div>
+<div class="pd-section"><h4>Takeaway</h4><p>Even two features split customers into groups that call for different strategies, and the same logic scales to richer behavioral data.</p></div>
+</div>
+</article>
 
-                <!-- 2021 -->
-                <div class="timeline-year-group" data-group-year="2021">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2021</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2021" data-category="professional">
-                            <h3>Summer Analytics Consultant, AI & Data Team</h3>
-                            <p class="role">Deloitte Consulting, Singapore</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">70% Faster Pipeline Runtime</span>
-                                <span class="achievement-tag">40% Less Engineering Overhead</span>
-                                <span class="achievement-tag">20+ Validation Checks Built</span>
-                                <span class="achievement-tag">Real-Time Anomaly Detection</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-year="2021" data-category="professional">
-                            <h3>Case Team Assistant</h3>
-                            <p class="role">Boston Consulting Group (BCG), Ho Chi Minh City</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">50% Faster Strategic Analysis</span>
-                                <span class="achievement-tag">Eight-Figure M&A Due Diligence</span>
-                                <span class="achievement-tag">SQL/R Automation</span>
-                                <span class="achievement-tag">Bank Transformation Engagement</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-year="2021" data-category="professional">
-                            <h3>Teaching Assistant</h3>
-                            <p class="role">Macalester College</p>
-                            <p>• STAT 155 Statistical Modeling & STAT 125 Epidemiology<br>• Lab sessions and one-on-one tutoring across 2 semesters</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">Stats & Epidemiology TA</span>
-                                <span class="achievement-tag">Lab Instruction</span>
-                                <span class="achievement-tag">One-on-One Mentorship</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+</div>
 
-                <!-- 2020 -->
-                <div class="timeline-year-group" data-group-year="2020">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2020</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2020" data-category="professional">
-                            <h3>Business Intelligence Analyst Intern</h3>
-                            <p class="role">MoMo (Vietnamese Tech Unicorn), Ho Chi Minh City</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">$9M Operational Loss Reduced</span>
-                                <span class="achievement-tag">15% Revenue Growth</span>
-                                <span class="achievement-tag">20M-User Fintech Platform</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<p class="also-on-github">Also on GitHub:
+<a href="https://github.com/tdang244/swatch-lab" target="_blank" rel="noopener">swatch-lab</a> (color-palette explorer) ·
+<a href="https://github.com/tdang244/sxsw-atx-events-2026" target="_blank" rel="noopener">sxsw-atx-events-2026</a> (free SXSW events site) ·
+<a href="https://github.com/tdang244" target="_blank" rel="noopener">all repositories ↗</a></p>
 
-                <!-- 2019 -->
-                <div class="timeline-year-group" data-group-year="2019">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2019</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2019" data-category="professional">
-                            <h3>Market Research Intern</h3>
-                            <p class="role">Mindshare (Global Media Agency)</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">Media Mix Planning</span>
-                                <span class="achievement-tag">Consumer Insights</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<details class="full-timeline">
+<summary>Full timeline (work and education, 2018 to 2026)</summary>
+<ol class="timeline">
+<li><span class="stamp">'26</span><div><strong>MSIS</strong>, UT Austin · <em>education</em></div></li>
+<li><span class="stamp">'26</span><div><strong>Data Graduate Assistant</strong>, Dell Medical School, UT Austin</div></li>
+<li><span class="stamp">'24</span><div><strong>Analytics Engineer II</strong>, Lucid Software</div></li>
+<li><span class="stamp">'23</span><div><strong>Analytics Engineer I</strong>, Lucid Software</div></li>
+<li><span class="stamp">'23</span><div><strong>BA Applied Math &amp; Stats, CS minor</strong>, Macalester College · <em>summa cum laude, 3.91 GPA, Phi Beta Kappa</em></div></li>
+<li><span class="stamp">'23</span><div><strong>Analytics Engineering Intern</strong>, Sezzle · owned a 3M+ user address pipeline feeding credit-bureau reporting, 100% error detection</div></li>
+<li><span class="stamp">'22</span><div><strong>Data Science Intern</strong>, Up&amp;Up (NYC, Series B) · 10× faster reporting, predictive rent models</div></li>
+<li><span class="stamp">'21</span><div><strong>Summer Analytics Consultant</strong>, Deloitte Singapore · 70% faster pipeline runtime, 20+ validation checks</div></li>
+<li><span class="stamp">'21</span><div><strong>Case Team Assistant</strong>, BCG Ho Chi Minh City · 50% faster strategic analysis, M&amp;A due diligence</div></li>
+<li><span class="stamp">'21</span><div><strong>Teaching Assistant</strong>, Macalester College · statistical modeling and epidemiology</div></li>
+<li><span class="stamp">'20</span><div><strong>Business Intelligence Analyst Intern</strong>, MoMo · $9M operational loss reduced, 15% revenue growth</div></li>
+<li><span class="stamp">'19</span><div><strong>Market Research Intern</strong>, Mindshare</div></li>
+<li><span class="stamp">'18</span><div><strong>International Baccalaureate</strong>, UWC Mahindra College · 42/45, world top 2% · <em>education</em></div></li>
+</ol>
+</details>
+</div>
+</section>
 
-                <!-- 2018 -->
-                <div class="timeline-year-group" data-group-year="2018">
-                    <div class="timeline-year-marker">
-                        <span class="timeline-year-badge">2018</span>
-                    </div>
-                    <div class="timeline-year-items">
-                        <div class="timeline-item" data-year="2018" data-category="education">
-                            <h3>International Baccalaureate</h3>
-                            <p class="role">UWC Mahindra College, India</p>
-                            <p>• 42/45, World 98th percentile<br>• HL: Mathematics, Psychology, Chemistry</p>
-                            <div class="achievement-tags">
-                                <span class="achievement-tag">World Top 2%</span>
-                                <span class="achievement-tag">42/45 Score</span>
-                                <span class="achievement-tag">IB Diploma</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<!-- ============ FRAME 03 · ABOUT ============ -->
+<section id="about" class="band band-paper">
+<div class="wrap">
+<p class="frame-label">ABOUT</p>
+<h2 class="section-title">Who I am</h2>
+<div class="about-grid">
+<div class="about-main">
+<p class="about-lede">I grew up in Vietnam, went to Mahindra United World College of India (MUWCI) and Macalester College in Minnesota, worked in Singapore, New York and Salt Lake City, and now live in Austin. I build data systems: writing SQL, running dbt, and organizing databases into scalable systems. I want to do more data science: making data interpretable and drawing insights that help business teams make decisions. I also love working with people and building workflows that help teams, so I'm interested in GTM-facing engineering roles.</p>
+<div class="about-badges">
+<span class="badge">MSIS · UT Austin</span>
+<span class="badge">Ex-Analytics Engineer II · Lucid Software</span>
+</div>
+<div class="about-cards">
+<div class="about-card"><h4>Tech stack</h4><div class="chips"><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">Python</span><span class="chip">R</span></div></div>
+<div class="about-card"><h4>Focus areas</h4><div class="chips"><span class="chip">Analytics engineering</span><span class="chip">AI applications</span><span class="chip">Machine learning</span></div></div>
+<div class="about-card"><h4>Outside of work</h4><div class="chips"><span class="chip">Climbing</span><span class="chip">Running</span><span class="chip">Photography</span><span class="chip">Good lattes</span></div></div>
+</div>
+</div>
+<div class="about-map-wrap film-frame">
+<div id="journey-map" class="about-map" aria-label="Map of places I've lived and worked"></div>
+<p class="map-hint">Click the pins to see where I've lived and worked</p>
+</div>
+</div>
+</div>
+</section>
 
-            </div>
+<!-- ============ FRAME 04 · CONTACT ============ -->
+<section id="contact" class="band band-green contact">
+<div class="wrap">
+<p class="frame-label">CONTACT</p>
+<h2 class="contact-heading">Let's connect</h2>
+<p class="contact-sub">I'm open to data science, analytics engineering, solutions engineering, and GTM roles. I'm also interested in collaboration where my skills can help you, and good coffee chats.</p>
+<p class="roll-hint" aria-hidden="true">◀ Drag the film, or click a frame to develop it ▶</p>
+<div class="roll">
+<div class="roll-viewport" tabindex="0" aria-label="Contact film roll, scrollable">
+<div class="roll-strip">
+<div class="roll-leader" aria-hidden="true"><span>PULL ▸</span></div>
+<div class="roll-frame">
+<button type="button" class="roll-front" aria-expanded="false"><span class="roll-no">01</span><span class="roll-label">Email</span><span class="roll-cta">Click to develop</span></button>
+<div class="roll-back"><span class="roll-label">Email</span><a href="mailto:anhthu2441999@gmail.com">anhthu2441999@gmail.com</a><a href="mailto:thu.dang@utexas.edu">thu.dang@utexas.edu</a></div>
+</div>
+<div class="roll-frame">
+<button type="button" class="roll-front" aria-expanded="false"><span class="roll-no">02</span><span class="roll-label">GitHub</span><span class="roll-cta">Click to develop</span></button>
+<div class="roll-back"><span class="roll-label">GitHub</span><a href="https://github.com/tdang244" target="_blank" rel="noopener">github.com/tdang244 ↗</a></div>
+</div>
+<div class="roll-frame">
+<button type="button" class="roll-front" aria-expanded="false"><span class="roll-no">03</span><span class="roll-label">LinkedIn</span><span class="roll-cta">Click to develop</span></button>
+<div class="roll-back"><span class="roll-label">LinkedIn</span><a href="https://www.linkedin.com/in/thudang24/" target="_blank" rel="noopener">in/thudang24 ↗</a></div>
+</div>
+<div class="roll-frame">
+<button type="button" class="roll-front" aria-expanded="false"><span class="roll-no">04</span><span class="roll-label">Resume</span><span class="roll-cta">Click to develop</span></button>
+<div class="roll-back"><span class="roll-label">Resume</span><a href="https://drive.google.com/file/d/1ObRPXa7_uUD6t4WXCfAMP7IW402OUebs/view?usp=sharing" target="_blank" rel="noopener">View my resume ↗</a></div>
+</div>
+<div class="roll-tail" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-            <div class="journey-controls">
-                <button class="year-button active" data-year="all">All Years</button>
-                <button class="year-button" data-year="2026">2026</button>
-                <button class="year-button" data-year="2024">2024</button>
-                <button class="year-button" data-year="2023">2023</button>
-                <button class="year-button" data-year="2022">2022</button>
-                <button class="year-button" data-year="2021">2021</button>
-                <button class="year-button" data-year="2020">2020</button>
-                <button class="year-button" data-year="2019">2019</button>
-                <button class="year-button" data-year="2018">2018</button>
-            </div>
-        </div>
-    </section>
+</main>
 
-    <section id="projects" class="full-section">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Bay Area Tech Migration &amp; Housing Analysis</h3>
-                <p>• Longitudinal GEE + spatial autoregressive models linking tech migration and demographics to census-tract house values<br>• Found sharp post-2014 price divergence between high- and low-growth zones</p>
-                <div class="project-links">
-                    <button type="button" class="project-open">Read case study →</button>
-                </div>
-                <div class="project-detail" hidden>
-                    <h3 class="pd-title">Bay Area Tech Migration &amp; Housing Analysis</h3>
-                    <div class="pd-tags">
-                        <span class="chip">R</span>
-                        <span class="chip">GEE</span>
-                        <span class="chip">Spatial Autoregression</span>
-                        <span class="chip">Housing Economics</span>
-                    </div>
-                    <div class="pd-section">
-                        <h4>The question</h4>
-                        <p>How do tech migration and socioeconomic factors shape house values across Bay Area census tracts? As someone eyeing emerging tech hubs like Austin and Salt Lake City, I wanted to understand how a mature tech economy reshapes local housing. Silicon Valley sits on roughly $3 trillion in value, and by 2019 the median single-family home in the Bay Area hit $1.06M, about 230% above the U.S. median.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>The data</h4>
-                        <p>Census-tract-level house values and demographics across the Bay Area, tracked longitudinally through market cycles. One known limitation: census values are top-capped at $1M before 2014 and $2M after, which compresses the high end of the market.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Approach</h4>
-                        <p>Two complementary models. A Generalized Estimating Equation (GEE) model captured the longitudinal trend across tracts over time, while a Spatial Autoregressive (SAR) model captured how neighboring tracts influence one another's prices.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>What I found</h4>
-                        <ul>
-                            <li>House values diverged sharply by growth segment after 2014: high-growth tracts far outpaced medium- and low-growth ones, tracking the 2018 recovery and tech expansion.</li>
-                            <li>Higher median income and a higher proportion of white residents correlated with higher prices, the latter likely echoing the historical legacy of redlining.</li>
-                            <li>Larger median household size and a higher share of California-born residents correlated with lower prices, the latter suggesting less inbound foreign investment.</li>
-                            <li>Silicon Valley and its neighboring tracts clustered at similar high values; distant, non-tech-affiliated areas sat well below.</li>
-                        </ul>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Limitations &amp; next steps</h4>
-                        <p>Beyond the census price caps, natural next steps are adding commute/ride-share distance and geographic features, uniting the longitudinal and spatial models into one, controlling for interest rates, and re-testing the framework in Austin and Salt Lake City.</p>
-                    </div>
-                </div>
-            </div>
+<!-- Project case-study modal -->
+<div class="project-modal" id="project-modal" aria-hidden="true">
+<div class="project-modal-backdrop"></div>
+<div class="project-modal-dialog" role="dialog" aria-modal="true" aria-label="Project case study">
+<button type="button" class="project-modal-close" aria-label="Close">&times;</button>
+<div class="project-modal-body"></div>
+</div>
+</div>
 
-            <div class="project-card">
-                <h3>Melbourne Housing Price Prediction</h3>
-                <p>• OLS → LASSO → GAM to model non-linear housing prices, plus K-Means to find natural house groupings<br>• Key drivers: rooms, building area, type, bathrooms, year built, CBD distance</p>
-                <div class="project-links">
-                    <button type="button" class="project-open">Read case study →</button>
-                    <a href="https://github.com/tdang244/Melbourne-Housing-Analysis" target="_blank">GitHub</a>
-                </div>
-                <div class="project-detail" hidden>
-                    <h3 class="pd-title">Melbourne Housing Price Prediction</h3>
-                    <div class="pd-tags">
-                        <span class="chip">R</span>
-                        <span class="chip">OLS</span>
-                        <span class="chip">LASSO</span>
-                        <span class="chip">GAM</span>
-                        <span class="chip">K-Means</span>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Why</h4>
-                        <p>Sparked by Simpson's Paradox: the way a trend can reverse once you account for a lurking variable. After meeting the idea in a statistical modeling course, I wanted to see how non-linear the Melbourne market really is, and whether natural house "groups" exist beyond the labeled types.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>The data</h4>
-                        <p>The Melbourne housing market dataset (Anthony Pino, Kaggle), cleaned before modeling. Two questions: (1) can we predict a house's price, and (2) how many distinct groups of houses are there?</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Predicting price</h4>
-                        <ul>
-                            <li>Started with ordinary least squares (OLS). Residual plots showed clear non-linear patterns; a straight-line model wasn't enough.</li>
-                            <li>Used LASSO to regularize and select the strongest predictors, tuning the penalty to its optimum and keeping the top six: number of rooms, building area, house type, bathrooms, year built, and distance from the CBD.</li>
-                            <li>Fit a Generalized Additive Model (GAM) on those six. Its residuals were far cleaner; the GAM captured the non-linearity OLS missed.</li>
-                        </ul>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Grouping houses</h4>
-                        <ul>
-                            <li>Ran K-Means on four numeric predictors: rooms, year built, distance to the CBD, and building area.</li>
-                            <li>The Elbow Method suggested 3 or 5 clusters; I chose 3, since the 5-cluster split was fragmented and harder to interpret.</li>
-                            <li>Group 1: small houses at a range of distances from the CBD. Group 2: medium houses, generally closer in. Group 3: large houses, closest to the CBD.</li>
-                            <li>Surprise finding: the clusters didn't line up with the dataset's labeled house types; the types overlap across clusters, so they carry less distinctive signal than expected.</li>
-                        </ul>
-                    </div>
-                    <div class="pd-links">
-                        <a href="https://github.com/tdang244/Melbourne-Housing-Analysis" target="_blank">Full R code on GitHub ↗</a>
-                    </div>
-                </div>
-            </div>
+<footer>
+<p class="footer-copy">© 2026 Designed and built by Thu Dang · Shot on imagination</p>
+</footer>
 
-            <div class="project-card">
-                <h3>Customer Segmentation with K-Means</h3>
-                <p>• K-Means segmentation on the Mall Customer dataset, turning clusters into concrete marketing strategy<br>• Five income/spending segments, each with a distinct targeting play</p>
-                <div class="project-links">
-                    <button type="button" class="project-open">Read case study →</button>
-                </div>
-                <div class="project-detail" hidden>
-                    <h3 class="pd-title">Customer Segmentation with K-Means</h3>
-                    <div class="pd-tags">
-                        <span class="chip">Python</span>
-                        <span class="chip">scikit-learn</span>
-                        <span class="chip">K-Means</span>
-                        <span class="chip">Marketing Analytics</span>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Why</h4>
-                        <p>During my analytics internship at MoMo, I kept hitting the same question: which customers should we actually spend on? This project is my hands-on study of the technique behind that answer: K-Means segmentation, and how to turn clusters into a marketing strategy.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>The data</h4>
-                        <p>The Mall Customer Segmentation dataset (Kaggle): 200 customers with age, gender, annual income (k$), and a 1-100 spending score.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Approach</h4>
-                        <p>K-Means on annual income vs. spending score. I used the Elbow Method (testing 1-10 clusters, minimizing the within-cluster sum of squares) and landed on 5, implemented in scikit-learn with <code>k-means++</code> initialization and a fixed random seed for reproducibility.</p>
-                    </div>
-                    <div class="pd-section">
-                        <h4>The five segments, and what I'd do with each</h4>
-                        <ul>
-                            <li>Average earners, average spenders: mixed ROI; a middle-priority, general-purpose audience.</li>
-                            <li>High income, low spending: the biggest untapped opportunity; worth a broad range of advertising to find what converts them.</li>
-                            <li>Low income, low spending: limited value; keep spend minimal.</li>
-                            <li>Low income, high spending: target cautiously; high spend on low income raises debt and social-responsibility concerns.</li>
-                            <li>High income, high spending: the VIPs; convert them into loyal, repeat customers, the best bet for long-term growth.</li>
-                        </ul>
-                    </div>
-                    <div class="pd-section">
-                        <h4>Takeaway</h4>
-                        <p>A simple two-feature model already splits customers into groups with clearly different strategies, and the same logic scales to the richer behavioral data of a fintech like MoMo.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project case-study modal -->
-    <div class="project-modal" id="project-modal" aria-hidden="true">
-        <div class="project-modal-backdrop"></div>
-        <div class="project-modal-dialog" role="dialog" aria-modal="true" aria-label="Project case study">
-            <button type="button" class="project-modal-close" aria-label="Close">&times;</button>
-            <div class="project-modal-body"></div>
-        </div>
-    </div>
-
-    <section class="contact-section">
-        <h2 class="contact-heading">Let's connect</h2>
-        <p class="contact-sub">Open to analytics &amp; AI engineering roles, collaborations, and good coffee chats.</p>
-        <a href="mailto:anhthu2441999@gmail.com" class="btn btn-primary contact-btn">Say hello ↗</a>
-    </section>
-
-    <footer>
-        <div class="footer-links">
-            <a href="https://github.com/tdang244" target="_blank" aria-label="GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/thudang24/" target="_blank" aria-label="LinkedIn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                LinkedIn
-            </a>
-            <a href="mailto:anhthu2441999@gmail.com" aria-label="Email">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                Email
-            </a>
-        </div>
-        <p class="footer-copy">© 2026 Designed and built by Thu Dang</p>
-    </footer>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="script.js?v=5"></script>
-    <script>
-    // Journey map: runs after Leaflet + script.js are both ready
-    (function () {
-        var el = document.getElementById('journey-map');
-        if (!el || typeof L === 'undefined' || el._leaflet_id) return;
-
-        var locs = [
-            { lat: 10.8231, lng: 106.6297, title: 'Ho Chi Minh City, Vietnam 🇻🇳', desc: 'Grew up here · Case Team Assistant @ BCG · BI Analyst Intern @ MoMo' },
-            { lat: 18.5204, lng: 73.8567,  title: 'Pune, India 🇮🇳',               desc: 'IB Student @ UWC Mahindra College · 42/45, World 98th %ile' },
-            { lat: 1.3521,  lng: 103.8198, title: 'Singapore 🇸🇬',                 desc: 'Summer Analytics Consultant @ Deloitte' },
-            { lat: 44.9397, lng: -93.1636, title: 'Saint Paul, Minnesota 🇺🇸',     desc: 'BA Applied Math & Stats, Computer Science Minor @ Macalester College · Analytics Engineering Intern @ Sezzle' },
-            { lat: 40.7128, lng: -74.0060, title: 'New York City 🇺🇸',             desc: 'Data Science Intern @ Up&Up' },
-            { lat: 40.7608, lng: -111.891, title: 'Salt Lake City, Utah 🇺🇸',      desc: 'Analytics Engineer I → II @ Lucid Software (remote)' },
-            { lat: 30.2672, lng: -97.7431, title: 'Austin, Texas 🇺🇸',             desc: 'Currently based here · MSIS Student &amp; Data Graduate Assistant @ UT Austin (Dell Medical School)' }
-        ];
-
-        var map = L.map('journey-map', { scrollWheelZoom: false, zoomControl: false });
-
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-            attribution: 'Tiles © Esri',
-            maxZoom: 10
-        }).addTo(map);
-
-        var dotIcon = L.divIcon({
-            html: '<div class="map-marker-dot"></div>',
-            iconSize: [10, 10], iconAnchor: [5, 5], className: ''
-        });
-
-        var bounds = [];
-        locs.forEach(function (loc) {
-            bounds.push([loc.lat, loc.lng]);
-            L.marker([loc.lat, loc.lng], { icon: dotIcon }).addTo(map).bindPopup(
-                '<div class="map-popup-title">' + loc.title + '</div>' +
-                '<div class="map-popup-desc">' + loc.desc + '</div>',
-                { maxWidth: 220 }
-            );
-        });
-
-        map.fitBounds(bounds, { padding: [28, 28] });
-        if ('ontouchstart' in window) map.dragging.disable();
-
-        // Move hint into map container so popup z-index (700) supersedes it (450)
-        var hintEl = document.querySelector('.map-hint');
-        if (hintEl) { map.getContainer().appendChild(hintEl); }
-
-        // Re-render tiles after container becomes visible (fly-in starts hidden)
-        function refit() { map.invalidateSize(); map.fitBounds(bounds, { padding: [28, 28] }); }
-        setTimeout(refit, 300);
-        if ('ResizeObserver' in window) new ResizeObserver(refit).observe(el);
-    })();
-    </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 
 </html>
