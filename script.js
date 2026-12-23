@@ -22,6 +22,19 @@ document.addEventListener('DOMContentLoaded', function () {
         })();
     }
 
+    // --- Viewfinder focus: an autofocus box locks onto each section title ---
+    function runHeadline(sec) {
+        document.querySelectorAll('.af-box').forEach(el => el.remove());
+        const title = sec && sec.querySelector('.section-title, .contact-heading');
+        if (!title || reduceMotion) return;
+        const box = document.createElement('span');
+        box.className = 'af-box';
+        title.appendChild(box);
+        void box.offsetWidth;
+        box.classList.add('run');
+        setTimeout(() => box.classList.add('locked'), 750);
+    }
+
     // --- Scroll progress ---
     function onScroll() {
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -31,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- One section at a time ---
     document.documentElement.classList.add('js');
-    let map = null, fitMap = null;
+    let map = null, fitMap = null, pins = [];
     function sectionFor(id) {
         const el = id && document.getElementById(id);
         const sec = el && el.closest('main > section');
@@ -42,13 +55,17 @@ document.addEventListener('DOMContentLoaded', function () {
         sections.forEach(s => s.classList.toggle('is-active', s === sec));
         navAnchors.forEach(a => {
             const t = sectionFor(a.getAttribute('href').slice(1));
-            a.classList.toggle('active', t === sec && sec.id !== 'home');
+            a.classList.toggle('active', t === sec);
         });
         if (push && location.hash !== '#' + sec.id) history.pushState(null, '', '#' + sec.id);
-        document.title = sec.id === 'home' ? 'Thu Dang · Analytics Engineer & Data/AI Builder' : 'Thu Dang · ' + (sec.querySelector('.frame-label')?.textContent.replace(/^\d+\s*/, '').trim() || '');
+        const pageNames = { work: 'Experience & Projects', about: 'About', contact: 'Contact' };
+        document.title = pageNames[sec.id] ? 'Thu Dang · ' + pageNames[sec.id] : 'Thu Dang · Analytics Engineer & Data/AI Builder';
         window.scrollTo(0, 0);
         onScroll();
         if (sec.id === 'about' && fitMap) fitMap();
+        sec.querySelectorAll('.hl').forEach((el, k) => el.style.setProperty('--k', k));
+        runHeadline(sec);
+        sec.querySelectorAll(':is(.section-title, .section-lede, .col-head, .col-note, .exp-card, .now-card, .project-card, .work-intro, .view-switch, .about-scene, .about-badges, .about-card, .about-map-wrap, .contact-heading, .contact-sub .line, .hero-sub .line, .roll-hint, .roll, .hero-text > *)').forEach((el, n) => el.style.setProperty('--i', Math.min(n, 7)));
         // jump straight to a sub-anchor inside the section (e.g. #projects)
         const target = document.getElementById(id);
         if (target && target !== sec && sec.contains(target)) target.scrollIntoView();
@@ -65,6 +82,38 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
             shutter.classList.remove('fire'); void shutter.offsetWidth; shutter.classList.add('fire');
         }));
+    }
+
+    // --- Experience & Projects: pick a frame, then switch views ---
+    const work = document.getElementById('work');
+    if (work) {
+        const switchBtns = work.querySelectorAll('.view-switch button');
+        function setView(v) {
+            work.dataset.view = v;
+            switchBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+            window.scrollTo(0, 0);
+            work.querySelectorAll(':is(.col-head, .col-note, .exp-card, .now-card, .project-card, .view-switch)').forEach((el, n) => el.style.setProperty('--i', Math.min(n, 7)));
+            // restart the focus-pull animation for the revealed content
+            work.classList.remove('is-active'); void work.offsetWidth; work.classList.add('is-active');
+        }
+        work.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    }
+
+    // --- About: place names fly the map to the matching pin ---
+    const scenes = document.querySelector('.about-scenes');
+    if (scenes) {
+        const fly = btn => {
+            const pin = pins[Number(btn.dataset.pin)];
+            if (!map || !pin) return;
+            map.flyTo(pin.getLatLng(), 4, { duration: 0.9 });
+            pin.openPopup();
+        };
+        scenes.querySelectorAll('.place').forEach(btn => {
+            btn.addEventListener('click', () => fly(btn));
+            btn.addEventListener('focus', () => fly(btn));
+            if (window.matchMedia('(hover: hover)').matches) btn.addEventListener('mouseenter', () => fly(btn));
+        });
+        scenes.addEventListener('mouseleave', () => { if (fitMap && map) { map.closePopup(); fitMap(); } });
     }
 
     // --- Contact film roll: click a frame to develop it, drag the film to pull ---
@@ -155,9 +204,9 @@ document.addEventListener('DOMContentLoaded', function () {
         const bounds = [];
         locs.forEach(loc => {
             bounds.push([loc.lat, loc.lng]);
-            L.marker([loc.lat, loc.lng], { icon: dotIcon }).addTo(map).bindPopup(
+            pins.push(L.marker([loc.lat, loc.lng], { icon: dotIcon }).addTo(map).bindPopup(
                 '<div class="map-popup-title">' + loc.title + '</div><div class="map-popup-desc">' + loc.desc + '</div>',
-                { maxWidth: 220 });
+                { maxWidth: 220 }));
         });
         const fit = () => { map.invalidateSize(); map.fitBounds(bounds, { padding: [28, 28] }); };
         fitMap = fit;
