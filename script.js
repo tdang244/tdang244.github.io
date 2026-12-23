@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const navbar = document.getElementById('navbar');
     const navLinksList = document.querySelector('.nav-links');
     const navToggle = document.querySelector('.nav-toggle');
     const scrollIndicator = document.querySelector('.scroll-indicator');
@@ -34,6 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
         box.classList.add('run');
         setTimeout(() => box.classList.add('locked'), 750);
     }
+
 
     // --- Scroll progress ---
     function onScroll() {
