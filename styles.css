@@ -106,7 +106,7 @@ a { color: inherit; }
 .hero-sub { max-width: 540px; margin-top: 10px; font-size: 1.08rem; opacity: .95; }
 .hero-photo { width: 100%; height: auto; max-height: 540px; object-fit: cover; filter: sepia(.18) saturate(1.12) contrast(1.04); border-radius: 1px; }
 .hero-photo-wrap { animation: frame-in .7s ease-out both; transform: rotate(1.5deg); }
-.hero-photo-wrap .hero-photo { animation: develop-photo 6s linear .5s both; }
+.hero-photo-wrap .hero-photo { animation: develop-photo 3s linear .4s both; }
 @keyframes frame-in { from { opacity: 0; } to { opacity: 1; } }
 /* a print developing in the tray: blank, ghostly shapes, then colour and contrast arrive */
 @keyframes develop-photo {
