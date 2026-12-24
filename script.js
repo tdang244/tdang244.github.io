@@ -52,23 +52,28 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function show(id, push) {
         const sec = sectionFor(id);
-        sections.forEach(s => s.classList.toggle('is-active', s === sec));
-        navAnchors.forEach(a => {
-            const t = sectionFor(a.getAttribute('href').slice(1));
-            a.classList.toggle('active', t === sec);
-        });
-        if (push && location.hash !== '#' + sec.id) history.pushState(null, '', '#' + sec.id);
-        const pageNames = { work: 'Experience & Projects', about: 'About', contact: 'Contact' };
+        // Home and Experience & Projects share one page
+        const onHome = sec.id === 'home' || sec.id === 'work';
+        const key = onHome ? (sec.id === 'work' ? 'work' : 'home') : sec.id;
+        const wasHome = sections.some(s => (s.id === 'home' || s.id === 'work') && s.classList.contains('is-active'));
+        sections.forEach(s => s.classList.toggle('is-active', onHome ? (s.id === 'home' || s.id === 'work') : s === sec));
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href').slice(1) === key));
+        if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        const pageNames = { about: 'About', contact: 'Contact' };
         document.title = pageNames[sec.id] ? 'Thu Dang · ' + pageNames[sec.id] : 'Thu Dang · Analytics Engineer & Data/AI Builder';
-        window.scrollTo(0, 0);
         onScroll();
         if (sec.id === 'about' && fitMap) fitMap();
-        sec.querySelectorAll('.hl').forEach((el, k) => el.style.setProperty('--k', k));
-        runHeadline(sec);
-        sec.querySelectorAll(':is(.section-title, .section-lede, .col-head, .col-note, .exp-card, .now-card, .project-card, .work-intro, .view-switch, .about-scene, .about-badges, .about-card, .about-map-wrap, .contact-heading, .contact-sub .line, .hero-sub .line, .roll-hint, .roll, .hero-text > *)').forEach((el, n) => el.style.setProperty('--i', Math.min(n, 7)));
-        // jump straight to a sub-anchor inside the section (e.g. #projects)
+        const active = sections.filter(s => s.classList.contains('is-active'));
+        active.forEach(s => s.querySelectorAll('.hl').forEach((el, k) => el.style.setProperty('--k', k)));
+        runHeadline(sec.id === 'work' ? document.getElementById('home') : sec);
+        active.forEach(s => s.querySelectorAll(':is(.section-title, .section-lede, .col-head, .col-note, .exp-card, .now-card, .project-card, .view-switch, .about-scene, .about-badges, .about-card, .about-map-wrap, .contact-heading, .contact-sub .line, .hero-sub .line, .roll-hint, .roll, .hero-text > *)').forEach((el, n) => el.style.setProperty('--i', Math.min(n, 7))));
         const target = document.getElementById(id);
-        if (target && target !== sec && sec.contains(target)) target.scrollIntoView();
+        if (onHome && id !== 'home' && target) {
+            // jump the recruiter straight down to the work section (or a sub-anchor in it)
+            target.scrollIntoView({ behavior: wasHome && !reduceMotion ? 'smooth' : 'auto' });
+        } else {
+            window.scrollTo(0, 0);
+        }
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
         e.preventDefault();
@@ -91,10 +96,10 @@ document.addEventListener('DOMContentLoaded', function () {
         function setView(v) {
             work.dataset.view = v;
             switchBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-            window.scrollTo(0, 0);
             work.querySelectorAll(':is(.col-head, .col-note, .exp-card, .now-card, .project-card, .view-switch)').forEach((el, n) => el.style.setProperty('--i', Math.min(n, 7)));
             // restart the focus-pull animation for the revealed content
             work.classList.remove('is-active'); void work.offsetWidth; work.classList.add('is-active');
+            work.scrollIntoView();
         }
         work.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
     }
