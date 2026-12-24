@@ -426,3 +426,11 @@ main { min-height: calc(100vh - 80px); background: var(--paper); }
 .js main > section.is-active .badge:nth-child(2) { animation-delay: .15s; }
 @keyframes stamp { from { opacity: 0; transform: scale(1.6) rotate(-6deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .badge, .badge-now .badge-dot, .js main > section.is-active .badge { animation: none; transition: none; } }
+
+/* ---------- Film edge print divider (hero / work) ---------- */
+.divider { position: absolute; top: 0; left: 0; right: 0; height: 30px; background: #14110d; border-bottom: 2px solid var(--ink); overflow: hidden; pointer-events: none; }
+.divider span { position: absolute; top: 8px; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; color: var(--yellow); }
+.divider .d-a { left: 20px; }
+.divider .d-c { right: 20px; }
+.divider .d-b { left: 50%; transform: translateX(-50%); opacity: .8; white-space: nowrap; }
+@media (max-width: 700px) { .divider .d-b { display: none; } }
