@@ -105,7 +105,23 @@ a { color: inherit; }
 .hero-role { font-family: var(--font-head); font-size: 1.7rem; margin-top: 18px; color: var(--yellow); letter-spacing: .02em; }
 .hero-sub { max-width: 540px; margin-top: 10px; font-size: 1.08rem; opacity: .95; }
 .hero-photo { width: 100%; height: auto; max-height: 540px; object-fit: cover; filter: sepia(.18) saturate(1.12) contrast(1.04); border-radius: 1px; }
-.hero-photo-wrap { animation: develop 1.6s ease-out both; transform: rotate(1.5deg); }
+.hero-photo-wrap { animation: frame-in .7s ease-out both; transform: rotate(1.5deg); }
+.hero-photo-wrap .hero-photo { animation: develop-photo 6s linear .5s both; }
+@keyframes frame-in { from { opacity: 0; } to { opacity: 1; } }
+/* a print developing in the tray: blank, ghostly shapes, then colour and contrast arrive */
+@keyframes develop-photo {
+  0%  { opacity: 0; filter: brightness(3) sepia(0) saturate(0) contrast(0.3) blur(10px); }
+  15% { opacity: 0.35; filter: brightness(2.4) sepia(0) saturate(0) contrast(0.4) blur(8px); }
+  40% { opacity: 0.65; filter: brightness(1.7) sepia(0.5) saturate(0.15) contrast(0.6) blur(6px); }
+  60% { opacity: 0.85; filter: brightness(1.35) sepia(0.4) saturate(0.4) contrast(0.8) blur(4px); }
+  70% { opacity: 0.93; filter: brightness(1.2) sepia(0.33) saturate(0.6) contrast(0.9) blur(2.8px); }
+  80% { opacity: 0.97; filter: brightness(1.1) sepia(0.27) saturate(0.8) contrast(0.97) blur(1.8px); }
+  88% { opacity: 0.99; filter: brightness(1.04) sepia(0.22) saturate(0.95) contrast(1.01) blur(1px); }
+  94% { opacity: 1; filter: brightness(1.01) sepia(0.2) saturate(1.05) contrast(1.03) blur(0.45px); }
+  98% { opacity: 1; filter: brightness(1) sepia(0.18) saturate(1.1) contrast(1.04) blur(0.12px); }
+  100%{ opacity: 1; filter: brightness(1) sepia(0.18) saturate(1.12) contrast(1.04) blur(0px); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-photo-wrap .hero-photo { animation: none; } }
 @keyframes develop { from { opacity: 0; filter: brightness(2) saturate(0); } to { opacity: 1; filter: none; } }
 
 /* ---------- Project cards ---------- */
