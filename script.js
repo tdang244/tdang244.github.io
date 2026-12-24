@@ -22,10 +22,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // --- Viewfinder focus: an autofocus box locks onto each section title ---
-    function runHeadline(sec) {
-        document.querySelectorAll('.af-box').forEach(el => el.remove());
-        const title = sec && sec.querySelector('.section-title, .contact-heading');
-        if (!title || reduceMotion) return;
+    let titleObserver = null;
+    function lockOn(title) {
+        title.querySelectorAll('.af-box').forEach(el => el.remove());
         const box = document.createElement('span');
         box.className = 'af-box';
         title.appendChild(box);
@@ -33,7 +32,18 @@ document.addEventListener('DOMContentLoaded', function () {
         box.classList.add('run');
         setTimeout(() => box.classList.add('locked'), 750);
     }
-
+    function runHeadline(sec) {
+        if (titleObserver) titleObserver.disconnect();
+        document.querySelectorAll('.af-box').forEach(el => el.remove());
+        if (reduceMotion) return;
+        const titles = (sec.id === 'home' || sec.id === 'work' ? [document.getElementById('work')] : [sec])
+            .map(x => x && x.querySelector('.section-title, .contact-heading')).filter(Boolean);
+        // fire when the title scrolls into view, so it is seen locking on
+        titleObserver = new IntersectionObserver((entries, obs) => entries.forEach(en => {
+            if (en.isIntersecting) { obs.unobserve(en.target); lockOn(en.target); }
+        }), { threshold: 0.9 });
+        titles.forEach(t => titleObserver.observe(t));
+    }
 
     // --- Scroll progress ---
     function onScroll() {
@@ -65,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (sec.id === 'about' && fitMap) fitMap();
         const active = sections.filter(s => s.classList.contains('is-active'));
         active.forEach(s => s.querySelectorAll('.hl').forEach((el, k) => el.style.setProperty('--k', k)));
-        runHeadline(sec.id === 'work' ? document.getElementById('home') : sec);
+        runHeadline(sec);
         active.forEach(s => s.querySelectorAll(':is(.section-title, .section-lede, .col-head, .col-note, .exp-card, .now-card, .project-card, .view-switch, .about-scene, .about-badges, .about-card, .about-map-wrap, .contact-heading, .contact-sub .line, .hero-sub .line, .roll-hint, .roll, .hero-text > *)').forEach((el, n) => el.style.setProperty('--i', Math.min(n, 7))));
         const target = document.getElementById(id);
         if (onHome && id !== 'home' && target) {
